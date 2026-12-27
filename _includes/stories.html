@@ -1,0 +1,33 @@
+{% comment %} Posts of one section with topic filters. Parameter: section ("work" or "life"). {% endcomment %}
+{% assign stories = site.posts | where: "section", include.section %}
+<ul class="posts" id="stories">
+{% for post in stories %}
+  <li data-topic="{{ post.topic | slugify }}"><time>{{ post.date | date: "%Y-%m-%d" }}</time> — <a href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.topic %} <span class="meta">· {{ post.topic }}</span>{% endif %}</li>
+{% endfor %}
+</ul>
+<p id="empty"{% if stories.size > 0 %} hidden{% endif %}><em>Nothing here yet.</em></p>
+<p><a href="{{ '/blog/' | relative_url }}">All posts, Work and Life →</a></p>
+
+<script>
+(function () {
+  var bar = document.getElementById('filters'), empty = document.getElementById('empty');
+  var intros = document.querySelectorAll('[data-intro]'), items = document.querySelectorAll('#stories li');
+  function show() {
+    var topic = location.hash.slice(1), visible = 0;
+    if (!bar.querySelector('[data-filter="' + CSS.escape(topic) + '"]')) topic = '';
+    items.forEach(function (li) { li.hidden = topic !== '' && li.dataset.topic !== topic; if (!li.hidden) visible++; });
+    intros.forEach(function (el) { el.hidden = el.dataset.intro !== topic; });
+    bar.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.filter === topic); });
+    empty.hidden = visible > 0;
+  }
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    history.replaceState(null, '', b.dataset.filter ? '#' + b.dataset.filter : location.pathname);
+    show();
+  });
+  window.addEventListener('hashchange', show);
+  bar.hidden = false;
+  show();
+})();
+</script>

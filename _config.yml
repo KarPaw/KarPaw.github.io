@@ -1,0 +1,37 @@
+title: "Karol Pawelczyk"
+description: "Medicine, data science and life beyond them."
+lang: en
+# url: "https://karpaw.github.io"
+url:
+baseurl: ""
+timezone: Europe/Warsaw
+permalink: /blog/:year/:month/:title/
+theme: null    # own layouts only
+
+# Public contact links shown in the footer (empty = hidden)
+contact:
+  email: ""
+  # github: "KarPaw"   # username only
+  github:
+  linkedin: "https://www.linkedin.com/in/karol-pawelczyk4/"   # full profile URL
+  scholar: ""    # full URL
+
+plugins:
+  - jekyll-feed
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: default }
+
+exclude:
+  - .env
+  - setup_prompt.md
+  - drafts_pl/
+  - _templates/
+  - README.md
+  - INSTRUKCJA.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
